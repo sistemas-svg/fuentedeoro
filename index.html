@@ -1,0 +1,503 @@
+!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Registro Único de Damnificados (RUD)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--accent:#004884;--muted:#6c757d;--danger:#d9534f;--radius:10px}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);margin:0;padding:20px;display:flex;justify-content:center}
+.container{max-width:980px;width:100%}
+.card{background:var(--card);padding:20px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+h1{color:var(--accent);margin:0}
+.lead{color:var(--muted);margin-top:6px}
+.section{background:#f8fafc;padding:12px;border-left:4px solid var(--accent);border-radius:8px;margin-top:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.col{flex:1 1 240px;min-width:160px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.btn{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn.secondary{background:#6c757d}
+.small{font-size:13px;color:var(--muted);margin-top:6px}
+.error{color:var(--danger);margin-top:8px}
+.family-item{border:1px solid #e9eef5;padding:10px;border-radius:8px;background:#fff;margin-bottom:8px}
+.family-actions{display:flex;gap:8px;margin-top:8px}
+@media(max-width:700px){.row{flex-direction:column}}
+/* Modal style B */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:9999}
+.modal-card{background:#fff;padding:20px;border-radius:12px;max-width:420px;width:90%;box-shadow:0 20px 50px rgba(0,0,0,0.4);transform:translateY(-20px);opacity:0;transition:all 260ms ease}
+.modal-show .modal-card{transform:translateY(0);opacity:1}
+.modal-card h3{margin:0 0 8px;color:var(--accent)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Registro Único de Damnificados (RUD)</h1>
+    <p class="lead">Formulario para reportar afectaciones y solicitar atención humanitaria.
+ <a href="https://portal.gestiondelriesgo.gov.co/Documents/Ley_Transparencia/Politica-de-Tratamiento-de-Datos-Personales.pdf" target="_blank" rel="noopener">Política de tratamiento de datos</a>.</p> [cite: 103]
+
+    <form id="rudForm" novalidate>
+      <input type="hidden" id="fecha_envio" name="fecha_envio" />
+      <div class="section">
+        <h2>1.
+ Datos del evento</h2> [cite: 104]
+        <div class="row">
+          <div class="col"><label for="departamento">Departamento *</label><input id="departamento" required></div>
+          <div class="col"><label for="municipio">Municipio *</label><input id="municipio" required></div>
+          <div class="col"><label for="centro_poblado">Vereda / Barrio</label><input id="centro_poblado"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="col"><label for="evento">Evento *</label>
+            <select 
+ [cite_start]id="evento" required><option value="">--</option><option>Inundación</option><option>Vendaval</option><option>Deslizamiento</option><option>Sequía</option><option>Incendio</option><option value="Otro">Otro</option></select></div> [cite: 105]
+          <div class="col"><label for="fecha_evento">Fecha del evento *</label><input id="fecha_evento" type="date" required></div>
+          <div class="col" id="eventoOtroDiv" style="display:none"><label for="evento_otro">Especifique otro</label><input id="evento_otro"></div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:14px">
+        <h2>2.
+ Datos del jefe de hogar</h2> [cite: 106]
+        <div class="row">
+          <div class="col"><label for="tipo_documento">Tipo de documento *</label>
+            <select id="tipo_documento" required><option value="">--</option><option value="cc">Cédula de ciudadanía</option><option value="ce">Cédula extranjería</option><option value="nit">Nit persona natural</option><option value="ti">Tarjeta identidad</option><option value="otro">Otro</option></select></div>
+          <div class="col"><label for="numero_documento">Número de documento *</label><input id="numero_documento" inputmode="numeric" required></div>
+          <div class="col"><label for="fecha_nacimiento_jefe">Fecha de nacimiento *</label><input id="fecha_nacimiento_jefe" type="date" required></div>
+        </div>
+
+  
+       <div class="row" style="margin-top:10px"> [cite: 107]
+          <div class="col"><label for="primer_nombre">Primer nombre *</label><input id="primer_nombre" required></div>
+          <div class="col"><label for="segundo_nombre">Segundo nombre</label><input id="segundo_nombre"></div>
+          <div class="col"><label for="genero_jefe">Género *</label>
+            <select id="genero_jefe" required><option value="">--</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="col"><label for="primer_apellido">Primer apellido *</label><input id="primer_apellido" 
+ [cite_start]required></div> [cite: 108]
+          <div class="col"><label for="segundo_apellido">Segundo apellido</label><input id="segundo_apellido"></div>
+          <div class="col"><label for="pertenencia_etnica_jefe">Pertenencia étnica *</label>
+            <select id="pertenencia_etnica_jefe" required><option value="">--</option><option>Indígena</option><option>Gitano-Rom</option><option>Raizal</option><option>Palenquero(a)</option><option>Negro(a)</option><option>No aplica</option></select></div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="col"><label for="telefono">Teléfono *</label><input id="telefono" inputmode="tel" required></div>
+          <div class="col"><label for="correo_electronico">Correo electrónico</label><input id="correo_electronico" type="email"></div>
+       
+    <div class="col"><label for="direccion_residencia">Dirección *</label><input id="direccion_residencia" required></div> [cite: 109]
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div class="col"><label>Edad</label><input id="edad_jefe" readonly></div>
+          <div class="col"><label for="numero_personas_afectadas">Nº personas *</label><input id="numero_personas_afectadas" type="number" min="1" value="1" required></div>
+          <div class="col"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>3.
+ Datos de la afectación</h2> [cite: 110]
+        <div>
+          <label>Tipo de afectación *</label>
+          <div class="row">
+            <div class="col">
+              <label><input type="checkbox" name="tipo_afectacion" value="Vivienda parcial"> Vivienda parcial</label>
+              <label><input type="checkbox" name="tipo_afectacion" value="Vivienda total"> Vivienda total</label>
+            
+   <label><input type="checkbox" name="tipo_afectacion" value="Inundación de cultivo"> Inundación de cultivo</label> [cite: 111]
+            </div>
+            <div class="col">
+              <label><input type="checkbox" name="tipo_afectacion" value="Pérdida de ganado"> Pérdida de ganado</label>
+              <label><input type="checkbox" id="heridosChk" name="tipo_afectacion" value="Heridos/Bajas"> Heridos/Bajas</label>
+              <label><input type="checkbox" id="otroAfectChk" name="tipo_afectacion" value="Otro"> Otro</label>
+     
+        </div> [cite: 112]
+          </div>
+          <div id="otroAfectInput" style="display:none;margin-top:8px"><input id="tipo_afectacion_otro" placeholder="Describa otro"></div>
+          <div id="necesita_atencion_medica" style="display:none;margin-top:8px"><label>¿Necesita atención médica?</label><div><label><input type="radio" name="necesita_atencion_medica" value="Sí"> Sí</label> <label><input type="radio" name="necesita_atencion_medica" value="No" checked> No</label></div></div>
+        </div>
+
+        <div style="margin-top:8px">
+          <label for="descripcion_afectacion">Descripción *</label>
+          <textarea id="descripcion_afectacion" maxlength="1000" required></textarea>
+  
+         <div class="small" id="descCount">0 / 1000</div> [cite: 113]
+        </div>
+
+        <div style="margin-top:8px">
+          <label>Bienes afectados</label>
+          <div class="row">
+            <div class="col"><label><input type="checkbox" name="bienes_afectados" value="muebles"> Muebles</label><label><input type="checkbox" name="bienes_afectados" value="electrodomesticos"> Electrodomésticos</label></div>
+            <div class="col"><label><input type="checkbox" name="bienes_afectados" value="vehiculo"> Vehículo</label><label><input type="checkbox" name="bienes_afectados" value="infraestructura"> Infraestructura</label></div>
+       
+    </div> [cite: 114]
+        </div>
+
+        <div class="row" style="margin-top:8px">
+          <div class="col"><label for="necesidad_prioritaria">Necesidad prioritaria *</label>
+            <select id="necesidad_prioritaria" required><option value="">--</option><option>Alojamiento temporal</option><option>Alimentacion</option><option>Salud</option><option>Reparacion vivienda</option><option>Apoyo economico</option><option value="Otro">Otro</option></select></div>
+          <div class="col"><label for="coordenadas">Coordenadas</label><input id="coordenadas" placeholder="-3.123456, -73.123456"></div>
+          <div class="col"></div>
+        </div>
+      </div>
+
+      
+ <div class="section"> [cite: 115]
+        <h2>4.
+ Agropecuario / Pecuario</h2> [cite: 116]
+        <label><input type="checkbox" id="sector_agropecuario_chk"> Tengo afectaciones agropecuarias/pecuarias</label>
+        <div id="agroBlock" style="display:none;margin-top:8px">
+          <div class="row">
+            <div class="col"><label for="tipo_cultivo">Tipo de cultivo</label><input id="tipo_cultivo"></div>
+            <div class="col"><label for="unidad_medida">Unidad de medida</label><select id="unidad_medida"><option value="">--</option><option>Hectárea</option><option>m²</option><option>Árbol</option><option>Otro</option></select></div>
+            <div class="col"><label for="area_cantidad">Área / Cantidad</label><input id="area_cantidad" type="number" step="0.01" min="0"></div>
+         
+  </div> [cite: 117]
+          <div class="row" style="margin-top:8px">
+            <div class="col"><label for="sector_pecuario_especie">Especie pecuaria</label><input id="sector_pecuario_especie"></div>
+            <div class="col"><label for="cantidad_unidades">Cantidad de animales</label><input id="cantidad_unidades" type="number" min="1"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>5.
+ Grupo familiar afectado</h2> [cite: 118]
+        <div class="small">Agregue hasta 10 integrantes.
+ Cada integrante requiere documento, fecha de nacimiento y etnia.</div> [cite: 119]
+        <div id="familyList" class="family-list" aria-live="polite"></div>
+        <div class="family-actions" style="margin-top:8px">
+          <button type="button" id="addMemberBtn" class="btn">➕ Agregar integrante</button>
+          <button type="button" id="clearFamilyBtn" class="btn secondary">Limpiar lista</button>
+        </div>
+        <div class="small" style="margin-top:8px">Los datos familiares se guardan en una sola celda: <code>Nombre:TipoDoc:NumDoc:FechaNac:Edad:Género:Etnia:Parentesco:Afectado</code></div>
+      </div>
+
+      <div class="section">
+ 
+       <h2>6. Evidencias y observaciones</h2> [cite: 120]
+        <label for="fotos_evidencia">Fotos / Evidencia (máx 4, jpg/png/pdf, 8 MB por archivo)</label>
+        <input id="fotos_evidencia" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple>
+        <div id="fileErrors" class="error" role="alert"></div>
+        <div id="fileList" class="file-list" aria-live="polite"></div>
+        <div style="margin-top:8px"><label for="observaciones">Observaciones (opcional)</label><textarea id="observaciones" maxlength="500"></textarea></div>
+      </div>
+
+      <div class="section">
+        <h2>7.
+ Consentimiento y envío</h2> [cite: 121]
+        <label><input id="consentimiento_datos" type="checkbox" required> Autorizo el tratamiento de mis datos para fines de atención humanitaria.
+ *</label> [cite: 122]
+        <div style="margin-top:12px;display:flex;gap:12px;align-items:center">
+          <button id="submitBtn" class="btn" type="submit">Enviar</button>
+          <div id="formMsg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document">
+    <h3 id="modalTitle">✅ Registro enviado correctamente</h3>
+    <p id="modalBody">ID de registro: <strong id="modalId">—</strong></p>
+    <div class="modal-actions">
+      <button id="modalClose" class="btn secondary">Cerrar</button>
+  
+   </div> 
+  </div>
+</div>
+
+<script>
+/* Config */
+// ‼️ IMPORTANTE: Reemplaza esta URL por la que generaste en el Paso 3.
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbw5qZQhxae9hMNaFpDQfZ7llQLyABnfSg0pQYwq2Eb54MkSRnFE5EEiHMHeE-eH_RTK/exec'; [cite: 123]
+
+const maxFamily = 10;
+let familyCount = 0;
+/* Helpers */
+function calcAgeFromDOB(dobStr){ [cite: 124]
+  if(!dobStr) return '';
+  const dob = new Date(dobStr);
+  const today = new Date();
+ if (dob > today) return ''; [cite: 125]
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+ if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--; [cite: 126]
+  return age;
+} [cite: 127]
+
+/* Jefe: calcular edad */
+const fechaJefe = document.getElementById('fecha_nacimiento_jefe');
+const edadJefe = document.getElementById('edad_jefe');
+ fechaJefe.addEventListener('change', ()=>{ [cite: 128]
+  const age = calcAgeFromDOB(fechaJefe.value);
+  edadJefe.value = age !== '' ? age + ' años' : '';
+});
+/* Family dynamic */
+const familyList = document.getElementById('familyList'); [cite: 129]
+function createFamilyItem(){
+  const idx = Date.now() + Math.floor(Math.random()*1000);
+  const div = document.createElement('div');
+ div.className = 'family-item'; [cite: 130]
+  div.dataset.idx = idx;
+  div.innerHTML = `
+    <div class="row">
+      <div class="col"><label>Nombre completo *</label><input class="fam-name" type="text" /></div>
+      <div class="col"><label>Tipo documento *</label><select class="fam-tipodoc"><option value="">--</option><option value="cc">Cédula</option><option value="ti">Tarjeta identidad</option><option value="ce">Cédula extranjería</option><option value="nit">NIT</option><option value="otro">Otro</option></select></div>
+      <div class="col"><label>Número documento *</label><input class="fam-numdoc" inputmode="numeric" /></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="col"><label>Fecha de nacimiento *</label><input class="fam-dob" type="date" /></div>
+      <div class="col"><label>Edad</label><input class="fam-edad" readonly /></div>
+      <div class="col"><label>Género *</label><select class="fam-genero"><option value="">--</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></div>
+  
+   </div> [cite: 131]
+    <div class="row" style="margin-top:8px">
+      <div class="col"><label>Pertenencia étnica *</label><select class="fam-etnia"><option value="">--</option><option>Indígena</option><option>Gitano-Rom</option><option>Raizal</option><option>Palenquero(a)</option><option>Negro(a)</option><option>No aplica</option></select></div>
+      <div class="col"><label>Parentesco *</label><select class="fam-parentesco"><option value="">--</option><option>Cónyuge</option><option>Hijo/a</option><option>Nieto/a</option><option>Padre/Madre</option><option>Hermano/a</option><option>Otro</option></select></div>
+      <div class="col"><label>Afectado directamente</label><input class="fam-afectado" type="checkbox" /></div>
+    </div>
+    <div class="family-actions" style="margin-top:8px"><button type="button" class="btn removeMember">Eliminar</button></div>
+  `;
+ // events [cite: 132]
+  const dob = div.querySelector('.fam-dob');
+  const ageInput = div.querySelector('.fam-edad');
+ dob.addEventListener('change', ()=> { [cite: 133]
+    const a = calcAgeFromDOB(dob.value);
+    ageInput.value = a !== '' ? a + ' años' : '';
+  });
+ div.querySelector('.removeMember').addEventListener('click', ()=> { div.remove(); familyCount--; }); [cite: 134]
+  return div;
+}
+
+document.getElementById('addMemberBtn').addEventListener('click', ()=>{
+  if (familyCount >= maxFamily){ alert('Máximo de integrantes alcanzado'); return; }
+  familyList.appendChild(createFamilyItem());
+  familyCount++;
+});
+ document.getElementById('clearFamilyBtn').addEventListener('click', ()=> { [cite: 135]
+  if (!confirm('Eliminar todos los integrantes?')) return;
+  familyList.innerHTML = ''; familyCount = 0;
+});
+/* UI toggles */
+document.getElementById('evento').addEventListener('change', e=> document.getElementById('eventoOtroDiv').style.display = e.target.value==='Otro' ? 'block' : 'none'); [cite: 136]
+ document.getElementById('heridosChk').addEventListener('change', e=> document.getElementById('necesita_atencion_medica').style.display = e.target.checked ? 'block' : 'none'); [cite: 137]
+document.getElementById('otroAfectChk').addEventListener('change', e=> document.getElementById('otroAfectInput').style.display = e.target.checked ? 'block' : 'none');
+ document.getElementById('sector_agropecuario_chk').addEventListener('change', e=> document.getElementById('agroBlock').style.display = e.target.checked ? 'block' : 'none'); [cite: 138]
+
+/* Files */
+const fileInput = document.getElementById('fotos_evidencia');
+const fileErrors = document.getElementById('fileErrors');
+ const fileList = document.getElementById('fileList'); [cite: 139]
+
+function validateFiles(files){
+  fileErrors.textContent = '';
+  fileList.textContent = '';
+  const allowed = ['image/jpeg','image/png','application/pdf'];
+ if (files.length > 4) { fileErrors.textContent = 'Máximo 4 archivos'; return false; } [cite: 140]
+  let ok = true;
+ Array.from(files).forEach(f=>{ [cite: 141]
+    if (!allowed.includes(f.type)) { fileErrors.textContent = 'Formato inválido: '+f.name; ok = false; }
+    if (f.size > 8 * 1024 * 1024) { fileErrors.textContent = 'Archivo muy grande: '+f.name; ok = false; }
+    fileList.innerHTML += `<div>${f.name} — ${(f.size/1024/1024).toFixed(2)} MB</div>`;
+  });
+ return ok; [cite: 142]
+}
+fileInput.addEventListener('change', ()=> validateFiles(fileInput.files));
+
+/* Validation helpers */
+function cleanPhone(s){ if(!s) return ''; s=s.trim(); const plus = s.startsWith('+') ? [cite: 142]
+ '+' : ''; return plus + s.replace(/[^0-9]/g,''); } [cite: 143]
+function isValidEmail(e){ return !e || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); } [cite: 143]
+function validDocument(type, num){ if(!num) return false; [cite: 143]
+ const digits = num.replace(/\D/g,''); if(type==='ti') return digits.length>=6 && digits.length<=10; if(type==='cc'||type==='ce'||type==='nit') return digits.length>=6 && digits.length<=12; return digits.length>=6 && digits.length<=12; [cite: 144]
+} [cite: 145]
+
+/* Collect family data */
+function collectFamilyData(){
+  const items = Array.from(document.querySelectorAll('.family-item'));
+ return items.map(it=>{ [cite: 146]
+    const name = it.querySelector('.fam-name').value.trim();
+    const tipodoc = it.querySelector('.fam-tipodoc').value;
+    const numdoc = it.querySelector('.fam-numdoc').value.replace(/\D/g,'');
+    const dob = it.querySelector('.fam-dob').value;
+    const edad = it.querySelector('.fam-edad').value.replace(' años','') || '';
+    const genero = it.querySelector('.fam-genero').value;
+    const etnia = it.querySelector('.fam-etnia').value;
+    const parentesco = it.querySelector('.fam-parentesco').value;
+    const afectado = it.querySelector('.fam-afectado').checked ? 'Sí' : 'No';
+    return `${name}:${tipodoc}:${numdoc}:${dob}:${edad}:${genero}:${etnia}:${parentesco}:${afectado}`;
+  }).join('; ');
+} [cite: 147]
+
+/* Collect all form data */
+function collectFormData(){
+  const data = {};
+  data.fecha_envio = new Date().toISOString();
+  data.departamento = document.getElementById('departamento').value.trim();
+ data.municipio = document.getElementById('municipio').value.trim(); [cite: 148]
+  data.centro_poblado = document.getElementById('centro_poblado').value.trim();
+  data.evento = document.getElementById('evento').value === 'Otro' ? document.getElementById('evento_otro').value.trim() : document.getElementById('evento').value;
+  data.fecha_evento = document.getElementById('fecha_evento').value;
+ data.tipo_documento = document.getElementById('tipo_documento').value; [cite: 149]
+  data.numero_documento = document.getElementById('numero_documento').value.replace(/\D/g,'');
+  data.fecha_nacimiento_jefe = document.getElementById('fecha_nacimiento_jefe').value;
+  data.edad_jefe = (document.getElementById('edad_jefe').value || '').replace(' años',''); 
+  data.primer_nombre = document.getElementById('primer_nombre').value.trim();
+ data.segundo_nombre = document.getElementById('segundo_nombre').value.trim(); [cite: 150]
+  data.primer_apellido = document.getElementById('primer_apellido').value.trim();
+  data.segundo_apellido = document.getElementById('segundo_apellido').value.trim();
+  data.genero_jefe = document.getElementById('genero_jefe').value;
+  data.pertenencia_etnica_jefe = document.getElementById('pertenencia_etnica_jefe').value;
+  data.telefono = cleanPhone(document.getElementById('telefono').value);
+ data.correo_electronico = document.getElementById('correo_electronico').value.trim(); [cite: 151]
+  data.direccion_residencia = document.getElementById('direccion_residencia').value.trim();
+  data.numero_personas_afectadas = document.getElementById('numero_personas_afectadas').value;
+  const tipos = Array.from(document.querySelectorAll('input[name="tipo_afectacion"]:checked')).map(i=>i.value);
+  if (document.getElementById('tipo_afectacion_otro')){ const v=document.getElementById('tipo_afectacion_otro').value.trim(); if(v) tipos.push('Otro: '+v);
+} [cite: 152]
+  data.tipo_afectacion = tipos.join('; ');
+  data.descripcion_afectacion = document.getElementById('descripcion_afectacion').value.trim();
+  const bienes = Array.from(document.querySelectorAll('input[name="bienes_afectados"]:checked')).map(i=>i.value);
+  data.bienes_afectados = bienes.join('; ');
+  data.necesidad_prioritaria = document.getElementById('necesidad_prioritaria').value;
+ data.coordenadas = document.getElementById('coordenadas').value.trim(); [cite: 153]
+  data.sector_agropecuario = document.getElementById('sector_agropecuario_chk').checked ? 'Sí' : 'No';
+  data.tipo_cultivo = document.getElementById('tipo_cultivo').value.trim();
+  data.unidad_medida = document.getElementById('unidad_medida').value;
+  data.area_cantidad = document.getElementById('area_cantidad').value;
+ data.sector_pecuario_especie = document.getElementById('sector_pecuario_especie').value.trim(); [cite: 154]
+  data.cantidad_unidades = document.getElementById('cantidad_unidades').value;
+  data.grupo_familiar = collectFamilyData();
+  data.observaciones = document.getElementById('observaciones').value.trim();
+  data.consentimiento_datos = document.getElementById('consentimiento_datos').checked ? 'Sí' : 'No';
+ return data; [cite: 155]
+}
+
+/* files to base64 */
+function filesToBase64(fileList){
+  const files = Array.from(fileList);
+ return Promise.all(files.map(f=> new Promise((res,rej)=>{ [cite: 156]
+    const reader = new FileReader();
+    reader.onload = ()=> { const base64 = reader.result.split(',')[1]; res({name:f.name,type:f.type,size:f.size,base64}); };
+    reader.onerror = e=> rej(e);
+    reader.readAsDataURL(f);
+  })));
+} [cite: 157]
+
+/* Validation */
+function validateAll(){
+  fileErrors.textContent = '';
+  let valid = true;
+  const errors = [];
+  const required = ['departamento','municipio','evento','fecha_evento','tipo_documento','numero_documento','fecha_nacimiento_jefe','primer_nombre','primer_apellido','genero_jefe','pertenencia_etnica_jefe','telefono','direccion_residencia','numero_personas_afectadas','descripcion_afectacion','necesidad_prioritaria','consentimiento_datos'];
+ required.forEach(id=>{ [cite: 158]
+    const el = document.getElementById(id);
+    if(!el) return;
+    if((el.type==='checkbox' && !el.checked) || (el.value!==undefined && String(el.value).trim()==='')){
+      if(id==='consentimiento_datos') errors.push('Debe autorizar el tratamiento de datos');
+      else errors.push((el.previousElementSibling && el.previousElementSibling.innerText) ? el.previousElementSibling.innerText+' es obligatorio' : id+' es obligatorio');
+      valid = false;
+    }
+  });
+ if(!validDocument(document.getElementById('tipo_documento').value, document.getElementById('numero_documento').value)){ errors.push('Número de documento inválido'); valid=false; } [cite: 159]
+  const email = document.getElementById('correo_electronico').value;
+  if(email && !isValidEmail(email)){ errors.push('Correo inválido'); valid=false;
+} [cite: 160]
+  const tel = cleanPhone(document.getElementById('telefono').value); const telDigits = tel.startsWith('+')?tel.slice(1):tel;
+  if(!/^\d{7,15}$/.test(telDigits)){ errors.push('Teléfono inválido'); valid=false;
+} [cite: 161]
+
+  /* family members validation */
+  const items = Array.from(document.querySelectorAll('.family-item'));
+ for(let i=0;i<items.length;i++){ [cite: 162]
+    const it = items[i];
+    const name = it.querySelector('.fam-name').value.trim();
+    const tipodoc = it.querySelector('.fam-tipodoc').value;
+ const numdoc = it.querySelector('.fam-numdoc').value.trim(); [cite: 163]
+    const dob = it.querySelector('.fam-dob').value;
+    const genero = it.querySelector('.fam-genero').value;
+    const etnia = it.querySelector('.fam-etnia').value;
+    const parentesco = it.querySelector('.fam-parentesco').value;
+ if(!name||!tipodoc||!numdoc||!dob||!genero||!etnia||!parentesco){ [cite: 164]
+      errors.push('Complete todos los datos del integrante #'+(i+1));
+      valid = false;
+      break;
+} [cite: 165]
+    if(!validDocument(tipodoc,numdoc)){ errors.push('Número de documento inválido en integrante #'+(i+1)); valid=false;
+ break;} [cite: 166]
+  }
+
+  if(document.getElementById('sector_agropecuario_chk').checked){
+    const tipo_cultivo = document.getElementById('tipo_cultivo').value.trim();
+    const unidad = document.getElementById('unidad_medida').value;
+    const area = document.getElementById('area_cantidad').value;
+ if(!tipo_cultivo||!unidad||!area||Number(area)<=0){ errors.push('Complete datos agropecuarios válidos'); valid=false; } [cite: 167]
+  }
+
+  if(!validateFiles(fileInput.files)){ valid=false; errors.push('Revise archivos');
+} [cite: 168]
+
+  if(!valid){ fileErrors.innerHTML = errors.map(e=>'• '+e).join('<br>'); } else fileErrors.textContent='';
+  return valid;
+}
+
+/* Submit */
+const form = document.getElementById('rudForm');
+ const submitBtn = document.getElementById('submitBtn'); [cite: 169]
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalId = document.getElementById('modalId');
+const modalClose = document.getElementById('modalClose');
+
+modalClose.addEventListener('click', closeModal);
+ function openModal(id){ [cite: 170]
+  modalId.textContent = id;
+  modalBackdrop.style.display = 'flex';
+  setTimeout(()=> modalBackdrop.classList.add('modal-show'), 20);
+  modalBackdrop.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  modalBackdrop.classList.remove('modal-show');
+ setTimeout(()=> { modalBackdrop.style.display='none'; modalBackdrop.setAttribute('aria-hidden','true'); }, 260); [cite: 171]
+}
+
+form.addEventListener('submit', async (ev)=>{
+  ev.preventDefault();
+  if(!WEBAPP_URL || WEBAPP_URL.includes('REEMPLAZAR_POR_URL')){ alert('Configure WEBAPP_URL en el HTML'); return; }
+  submitBtn.disabled = true; submitBtn.textContent = 'Enviando...';
+  if(!validateAll()){ submitBtn.disabled = false; submitBtn.textContent = 'Enviar'; return; } [cite: 171]
+  const payload = collectFormData(); [cite: 171]
+  const files = fileInput.files; [cite: 171]
+  if(files.length>0){
+    try{ payload.files = await filesToBase64(files); } catch(e){ fileErrors.textContent = 'Error leyendo archivos: '+e.message; submitBtn.disabled=false; submitBtn.textContent='Enviar'; return; } [cite: 171]
+  } else payload.files = []; [cite: 171]
+
+  try{
+    const resp = await fetch(WEBAPP_URL, { method:'POST', mode:'cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'submit', data:payload}) }); [cite: 171]
+    const json 
+ = await resp.json(); [cite: 172]
+    if(json && json.status === 'success'){
+      openModal(json.id_registro || ''); [cite: 172]
+      form.reset();
+ familyList.innerHTML = ''; [cite: 173]
+      familyCount = 0;
+      fileList.textContent = '';
+      document.getElementById('edad_jefe').value = '';
+ } else { [cite: 174]
+      document.getElementById('formMsg').innerHTML = '<span class="error">Error: '+(json.message||'Respuesta inesperada')+'</span>';
+ } [cite: 175]
+  } catch(err){
+    document.getElementById('formMsg').innerHTML = '<span class="error">Error de red: '+err.message+'</span>';
+ } finally { [cite: 176]
+    submitBtn.disabled = false; submitBtn.textContent = 'Enviar';
+  }
+});
+</script>
+</body>
+</html>
